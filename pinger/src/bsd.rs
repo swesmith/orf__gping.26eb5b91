@@ -11,9 +11,7 @@ pub(crate) fn parse_bsd(line: String) -> Option<PingResult> {
     if line.starts_with("PING ") {
         return None;
     }
-    if line.starts_with("Request timeout") {
-        return Some(PingResult::Timeout(line));
-    }
+    
     extract_regex(&RE, line)
 }
 

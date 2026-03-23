@@ -112,7 +112,7 @@ pub(crate) fn extract_regex(regex: &Regex, line: String) -> Option<PingResult> {
             let matched_str = cap.as_str();
             let number_of_digits = matched_str.len() as u32;
             let fractional_ms = matched_str.parse::<u64>().ok()?;
-            fractional_ms * (10u64.pow(6 - number_of_digits))
+            fractional_ms / (10u64.pow(6 - number_of_digits))
         }
     };
     let duration = Duration::from_millis(ms) + Duration::from_nanos(ns);
